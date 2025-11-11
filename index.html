@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Carolina Mendoza - Portfolio Odontológico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2D7D9A;
+            --secondary: #7AC4D4;
+            --accent: #F2A679;
+            --dark: #1A3A47;
+            --light: #F8F9FA;
+            --white: #FFFFFF;
+            --text: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        nav.scrolled {
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            transition: color 0.3s;
+            margin-right: 3rem;
+        }
+
+        nav.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--white);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav.scrolled .menu-toggle {
+            color: var(--primary);
+        }
+
+        /* Hero Section - Portfolio Style */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(45, 125, 154, 0.95) 0%, rgba(122, 196, 212, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1920&q=80') center/cover;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 3rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            color: var(--white);
+        }
+
+        .hero-greeting {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            letter-spacing: 1px;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            animation: fadeInUp 1s;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            padding: 1.1rem 2.8rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(242, 166, 121, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1.1rem 2.8rem;
+            border: 2px solid var(--white);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-image-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            width: 450px;
+            height: 600px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-image-bg {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            opacity: 0.3;
+            filter: blur(60px);
+            animation: pulse-bg 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .hero-stats {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            z-index: 3;
+        }
+
+        .hero-stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .hero-stats-text {
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-top: 0.3rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 3rem;
+            background: var(--white);
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .credentials {
+            margin: 3rem 0;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .credential-item {
+            display: flex;
+            align-items: start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .credential-item:hover {
+            transform: translateX(10px);
+        }
+
+        .credential-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .credential-icon i {
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .credential-text strong {
+            display: block;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Treatments Section */
+        .treatments {
+            padding: 8rem 3rem;
+            background: var(--light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-subtitle {
+            color: var(--accent);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-description {
+            font-size: 1.15rem;
+            color: #666;
+        }
+
+        .treatments-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .treatment-card {
+            background: var(--white);
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .treatment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .treatment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        .treatment-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .treatment-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            transition: transform 0.3s;
+        }
+
+        .treatment-card:hover .treatment-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .treatment-icon i {
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+
+        .treatment-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .treatment-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 8rem 3rem;
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            cursor: pointer;
+            height: 350px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(45, 125, 154, 0.9));
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay p {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        /* Clinics Section */
+        .clinics {
+            padding: 8rem 3rem;
+            background: var(--light);
+        }
+
+        .clinics-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            gap: 3rem;
+        }
+
+        .clinic-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .clinic-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .clinic-details h3 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .clinic-detail {
+            display: flex;
+            align-items: start;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .clinic-detail i {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-top: 0.2rem;
+        }
+
+        .clinic-detail div {
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Schedule Section */
+        .schedule {
+            padding: 8rem 3rem;
+            background: var(--white);
+        }
+
+        .schedule-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .schedule-table {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .schedule-row {
+            display: flex;
+            padding: 2rem 3rem;
+            border-bottom: 1px solid #e8e8e8;
+            transition: background 0.3s;
+        }
+
+        .schedule-row:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-row:hover {
+            background: var(--light);
+        }
+
+        .schedule-day {
+            flex: 1;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .schedule-time {
+            flex: 2;
+            color: var(--text);
+            font-size: 1.05rem;
+        }
+
+        /* Office Section */
+        .office {
+            padding: 8rem 3rem;
+            background: var(--light);
+        }
+
+        .office-gallery {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .office-image {
+            position: relative;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .office-image:hover {
+            transform: translateY(-10px);
+        }
+
+        .office-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 8rem 3rem;
+            background: var(--white);
+        }
+
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .faq-item.active {
+            border-color: var(--secondary);
+        }
+
+        .faq-question {
+            padding: 2rem 2.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: var(--light);
+        }
+
+        .faq-question h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .faq-question i {
+            color: var(--accent);
+            font-size: 1.3rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 2.5rem 2rem;
+        }
+
+        .faq-answer p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 3rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 3.5rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .contact-form h3 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .contact-info-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .contact-info-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1.8rem;
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-icon i {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        .contact-details h3 {
+            color: var(--white);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .contact-details p {
+            opacity: 0.95;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            width: 70px;
+            height: 70px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            z-index: 999;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.7);
+        }
+
+        .whatsapp-float i {
+            font-size: 2.3rem;
+            color: var(--white);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+            }
+            50% {
+                box-shadow: 0 8px 40px rgba(37, 211, 102, 0.8);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-image-wrapper {
+                width: 380px;
+                height: 500px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .clinic-info {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background: var(--white);
+                flex-direction: column;
+                padding: 3rem 2rem;
+                box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+                transition: right 0.4s;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                color: var(--text);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 6rem 0 4rem;
+            }
+
+            .hero-content {
+                padding: 2rem 2rem 3rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .hero-description {
+                font-size: 1.05rem;
+            }
+
+            .hero-image-wrapper {
+                width: 100%;
+                max-width: 350px;
+                height: 450px;
+                margin: 0 auto;
+            }
+
+            .hero-stats {
+                bottom: -15px;
+                right: 10px;
+                padding: 1rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .treatments-grid,
+            .gallery-grid,
+            .office-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                bottom: 25px;
+                right: 25px;
+                width: 60px;
+                height: 60px;
+            }
+
+            .nav-container {
+                padding: 0 2rem;
+            }
+
+            .about,
+            .treatments,
+            .gallery,
+            .clinics,
+            .schedule,
+            .office,
+            .faq,
+            .contact {
+                padding: 5rem 2rem;
+            }
+
+            .footer-bottom {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Dra. Carolina Mendoza</div>
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio" onclick="closeMenu()">Inicio</a></li>
+                <li><a href="#sobre-mi" onclick="closeMenu()">Sobre Mí</a></li>
+                <li><a href="#tratamientos" onclick="closeMenu()">Tratamientos</a></li>
+                <li><a href="#galeria" onclick="closeMenu()">Galería</a></li>
+                <li><a href="#clinicas" onclick="closeMenu()">Clínicas</a></li>
+                <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-greeting">Hola, soy</div>
+                <h1>Carolina Mendoza</h1>
+                <div class="hero-subtitle">Odontóloga Especialista</div>
+                <p class="hero-description">Transformando sonrisas desde hace más de 15 años. Mi pasión es crear experiencias dentales excepcionales combinando tecnología de vanguardia con un toque humano y personalizado.</p>
+                <div class="hero-buttons">
+                    <a href="#contacto" class="btn-primary">
+                        <i class="fas fa-calendar-check"></i>
+                        Agendar Consulta
+                    </a>
+                    <a href="#sobre-mi" class="btn-secondary">
+                        <i class="fas fa-user"></i>
+                        Conocer más
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-bg"></div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80" alt="Dra. Carolina Mendoza">
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stats-number">15+</div>
+                        <div class="hero-stats-text">Años de experiencia</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre-mi">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=800&q=80" alt="Dra. Carolina Mendoza en consulta">
+            </div>
+            <div class="about-content">
+                <h2>Mi historia profesional</h2>
+                <p>Desde que era niña supe que quería dedicarme a mejorar la vida de las personas. La odontología me permitió combinar mi pasión por la ciencia, el arte y el cuidado humano en una sola profesión.</p>
+                
+                <p>Durante más de 15 años he tenido el privilegio de acompañar a cientos de pacientes en su camino hacia una sonrisa saludable y hermosa. Cada tratamiento es único porque cada persona es única, y eso es lo que hace que mi trabajo sea tan gratificante.</p>
+
+                <p>Me especializo en odontología estética e implantología, pero mi verdadera especialidad es escuchar, comprender y crear soluciones personalizadas que se adapten a las necesidades y expectativas de cada paciente.</p>
+                
+                <div class="credentials">
+                    <div class="credential-item">
+                        <div class="credential-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="credential-text">
+                            <strong>Odontóloga</strong>
+                            Universidad Nacional de Buenos Aires (UBA)
+                        </div>
+                    </div>
+                    <div class="credential-item">
+                        <div class="credential-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="credential-text">
+                            <strong>Especialista en Estética Dental</strong>
+                            Sociedad Argentina de Odontología Estética
+                        </div>
+                    </div>
+                    <div class="credential-item">
+                        <div class="credential-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="credential-text">
+                            <strong>Especialista en Implantología</strong>
+                            Asociación Odontológica Argentina
+                        </div>
+                    </div>
+                    <div class="credential-item">
+                        <div class="credential-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="credential-text">
+                            <strong>Miembro Activo</strong>
+                            Colegio de Odontólogos de San Luis
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatments Section -->
+    <section class="treatments" id="tratamientos">
+        <div class="section-header">
+            <div class="section-subtitle">Mis especialidades</div>
+            <h2 class="section-title">Tratamientos que ofrezco</h2>
+            <p class="section-description">Servicios odontológicos integrales con tecnología de última generación y atención personalizada para cada necesidad.</p>
+        </div>
+        <div class="treatments-grid">
+            <div class="treatment-card">
+                <div class="treatment-icon">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <h3>Odontología General</h3>
+                <p>Prevención, diagnóstico y tratamiento de las enfermedades bucodentales más comunes. Limpiezas profundas, obturaciones y endodoncias con tecnología moderna.</p>
+            </div>
+
+            <div class="treatment-card">
+                <div class="treatment-icon">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <h3>Estética Dental</h3>
+                <p>Diseño de sonrisa personalizado, blanqueamiento dental profesional y carillas de porcelana para lograr resultados naturales y armoniosos que realcen tu belleza.</p>
+            </div>
+
+            <div class="treatment-card">
+                <div class="treatment-icon">
+                    <i class="fas fa-teeth"></i>
+                </div>
+                <h3>Implantes Dentales</h3>
+                <p>Reemplazo permanente de piezas dentales perdidas con implantes de titanio de última generación. Resultados duraderos y completamente naturales.</p>
+            </div>
+
+            <div class="treatment-card">
+                <div class="treatment-icon">
+                    <i class="fas fa-align-center"></i>
+                </div>
+                <h3>Ortodoncia</h3>
+                <p>Corrección de malposiciones dentales con brackets tradicionales, estéticos o ortodoncia invisible. Tratamientos personalizados para todas las edades.</p>
+            </div>
+
+            <div class="treatment-card">
+                <div class="treatment-icon">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <h3>Odontopediatría</h3>
+                <p>Atención especializada para niños en un ambiente amigable y divertido. Promovemos hábitos saludables desde temprana edad con mucha paciencia y cariño.</p>
+            </div>
+
+            <div class="treatment-card">
+                <div class="treatment-icon">
+                    <i class="fas fa-procedures"></i>
+                </div>
+                <h3>Cirugía Oral</h3>
+                <p>Procedimientos quirúrgicos especializados, extracciones simples y complejas, cirugía de terceros molares con técnicas mínimamente invasivas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeria">
+        <div class="section-header">
+            <div class="section-subtitle">Resultados reales</div>
+            <h2 class="section-title">Transformaciones que inspiran</h2>
+            <p class="section-description">Cada sonrisa cuenta una historia. Estos son algunos de los trabajos de los que me siento más orgullosa.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://i.pinimg.com/736x/73/38/ae/7338aeee377fcb93bfda758f11b5fd3c.jpg" alt="Tratamiento de estética dental">
+                <div class="gallery-overlay">
+                    <p>Blanqueamiento Dental Profesional</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=800&q=80" alt="Diseño de sonrisa con carillas">
+                <div class="gallery-overlay">
+                    <p>Diseño de Sonrisa Completo</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.pinimg.com/1200x/f5/74/57/f5745755f4ba10736cbcb01a139832c1.jpg" alt="Implante dental">
+                <div class="gallery-overlay">
+                    <p>Rehabilitación con Implantes</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.pinimg.com/1200x/9d/21/34/9d2134b3dc68c5c4a43a45029d5413e4.jpg" alt="Ortodoncia invisible">
+                <div class="gallery-overlay">
+                    <p>Ortodoncia Invisible</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.pinimg.com/1200x/77/bf/76/77bf76aad9f4e023e5cf0a874437e1d5.jpg" alt="Estética dental">
+                <div class="gallery-overlay">
+                    <p>Carillas de Porcelana</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.pinimg.com/736x/c3/0f/79/c30f79f15b25dc1feb3c44673db529d5.jpg" alt="Tratamiento dental">
+                <div class="gallery-overlay">
+                    <p>Tratamiento Integral</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinics Section -->
+    <section class="clinics" id="clinicas">
+        <div class="section-header">
+            <div class="section-subtitle">Mis consultorios</div>
+            <h2 class="section-title">Dónde me encontrás</h2>
+            <p class="section-description">Trabajo en dos clínicas modernas y equipadas en San Luis Capital para tu comodidad.</p>
+        </div>
+        <div class="clinics-container">
+            <div class="clinic-card">
+                <div class="clinic-info">
+                    <div class="clinic-details">
+                        <h3>Centro Odontológico San Luis</h3>
+                        <div class="clinic-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>Av. Illia 470, San Luis Capital, San Luis</div>
+                        </div>
+                        <div class="clinic-detail">
+                            <i class="fas fa-phone"></i>
+                            <div>(0266) 442-5678</div>
+                        </div>
+                        <div class="clinic-detail">
+                            <i class="fas fa-clock"></i>
+                            <div>Lunes, Miércoles: 9:00 - 18:00<br>Martes, Viernes: 9:00 - 13:00</div>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3352.9976803469974!2d-66.33591708481385!3d-33.30105108078899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95d439ddca86e5fb%3A0x7c19c68c4c7c1f4d!2sAv.%20Illia%20470%2C%20San%20Luis!5e0!3m2!1ses!2sar!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clinic-card">
+                <div class="clinic-info">
+                    <div class="clinic-details">
+                        <h3>Clínica Dental del Parque</h3>
+                        <div class="clinic-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>Av. Lafinur 1250, San Luis Capital, San Luis</div>
+                        </div>
+                        <div class="clinic-detail">
+                            <i class="fas fa-phone"></i>
+                            <div>(0266) 445-3210</div>
+                        </div>
+                        <div class="clinic-detail">
+                            <i class="fas fa-clock"></i>
+                            <div>Martes, Jueves, Viernes: 14:00 - 20:00<br>Sábados: 9:00 - 13:00</div>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3352.5876543210987!2d-66.32345678912345!3d-33.29876543210987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95d439ddca86e5fb%3A0x8d29d79d5d8e2g5e!2sAv.%20Lafinur%201250%2C%20San%20Luis!5e0!3m2!1ses!2sar!4v1234567891" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule" id="horarios">
+        <div class="section-header">
+            <div class="section-subtitle">Organización</div>
+            <h2 class="section-title">Mis horarios de atención</h2>
+            <p class="section-description">Horarios flexibles en dos ubicaciones para que encuentres el momento perfecto.</p>
+        </div>
+        <div class="schedule-container">
+            <div class="schedule-table">
+                <div class="schedule-row">
+                    <div class="schedule-day">Lunes</div>
+                    <div class="schedule-time">9:00 - 18:00 (Centro Odontológico San Luis)</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Martes</div>
+                    <div class="schedule-time">9:00 - 13:00 (Centro Odontológico) | 14:00 - 20:00 (Clínica del Parque)</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Miércoles</div>
+                    <div class="schedule-time">9:00 - 18:00 (Centro Odontológico San Luis)</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Jueves</div>
+                    <div class="schedule-time">14:00 - 20:00 (Clínica Dental del Parque)</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Viernes</div>
+                    <div class="schedule-time">9:00 - 13:00 (Centro Odontológico) | 14:00 - 20:00 (Clínica del Parque)</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Sábado</div>
+                    <div class="schedule-time">9:00 - 13:00 (Clínica Dental del Parque)</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Domingo</div>
+                    <div class="schedule-time">Cerrado - Urgencias solo con turno previo</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Section -->
+    <section class="office" id="consultorio">
+        <div class="section-header">
+            <div class="section-subtitle">Nuestras instalaciones</div>
+            <h2 class="section-title">Un espacio pensado para vos</h2>
+            <p class="section-description">Consultorios modernos, cómodos y equipados con tecnología de última generación.</p>
+        </div>
+        <div class="office-gallery">
+            <div class="office-image">
+                <img src="https://i.pinimg.com/736x/60/c2/da/60c2dacb0f11bfd22d958763fd4042a3.jpg" alt="Sala de espera moderna">
+            </div>
+            <div class="office-image">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="Consultorio dental equipado">
+            </div>
+            <div class="office-image">
+                <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=800&q=80" alt="Equipo dental moderno">
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="section-header">
+            <div class="section-subtitle">Dudas frecuentes</div>
+            <h2 class="section-title">Preguntas que me hacen seguido</h2>
+            <p class="section-description">Respuestas claras a las consultas más comunes de mis pacientes.</p>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>¿Cómo puedo agendar una cita?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Podés agendar tu cita de tres formas: llamando directamente a los teléfonos de las clínicas, enviando un mensaje por WhatsApp haciendo clic en el botón flotante verde, o completando el formulario de contacto. Te respondo a la brevedad para confirmar tu turno.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>¿Aceptás obras sociales y prepagas?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Sí, trabajo con las principales obras sociales y prepagas de Argentina. Consultame por tu cobertura específica y te informo sobre los coseguros y tratamientos incluidos en tu plan.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>¿Ofrecés planes de financiación?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Por supuesto. Cuento con planes de pago flexibles y financiación en cuotas para que puedas realizar el tratamiento que necesitás sin preocupaciones. Consultame sin compromiso y armamos un plan acorde a tus posibilidades.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>¿Cuánto dura una consulta inicial?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>La primera consulta suele durar entre 45 minutos y 1 hora. Durante este tiempo realizo una evaluación completa de tu salud bucal, radiografías si son necesarias, y elaboro un plan de tratamiento personalizado adaptado a tus necesidades.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>¿Atendés emergencias dentales?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Sí, atiendo urgencias odontológicas. Si tenés dolor agudo, traumatismo dental o cualquier emergencia, comunicate inmediatamente por teléfono o WhatsApp y hago lo posible por atenderte el mismo día.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>¿Qué debo llevar a mi primera consulta?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Por favor traé tu documento de identidad, carnet de obra social o prepaga si corresponde, y cualquier radiografía o estudio dental previo que tengas. También es útil que traigas una lista de medicamentos que estés tomando actualmente.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>¿Los tratamientos son dolorosos?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Utilizo técnicas modernas y anestesia local efectiva para que tu experiencia sea lo más cómoda posible. La mayoría de mis pacientes reportan poco o ningún malestar durante y después de los procedimientos. Tu confort es mi prioridad.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3>¿Con qué frecuencia debo visitar al dentista?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Recomiendo realizar controles y limpiezas dentales cada 6 meses para mantener una óptima salud bucal. Sin embargo, la frecuencia puede variar según tus necesidades individuales y lo evaluamos juntos en la primera consulta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-info-header">
+                    <h2>¿Hablamos?</h2>
+                    <p>Estoy acá para responder todas tus consultas y ayudarte a dar el primer paso hacia la sonrisa que siempre quisiste. Comunicate conmigo y agendemos una cita.</p>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Teléfonos</h3>
+                        <p>Centro Odontológico: (0266) 442-5678<br>
+                        Clínica del Parque: (0266) 445-3210</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p>hola@dracarolinamendoza.com<br>
+                        turnos@dracarolinamendoza.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>WhatsApp</h3>
+                        <p>+54 9 266 123-4567<br>
+                        Respuesta rápida de 9:00 a 20:00hs</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Enviame un mensaje</h3>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="nombre">Tu nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="¿Cómo te llamás?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Tu email</label>
+                        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Tu teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="+54 9 266 123-4567" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Contame qué necesitás</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Escribí tu consulta aquí..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        Enviar mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5492661234567" target="_blank" class="whatsapp-float" title="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dra. Carolina Mendoza</h3>
+                <p>Odontología integral con pasión, profesionalismo y dedicación. Tu sonrisa en las mejores manos, con el toque personal que merecés.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Navegación</h3>
+                <p><a href="#inicio">Inicio</a></p>
+                <p><a href="#sobre-mi">Sobre Mí</a></p>
+                <p><a href="#tratamientos">Tratamientos</a></p>
+                <p><a href="#galeria">Galería</a></p>
+                <p><a href="#contacto">Contacto</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p>Lunes a Viernes: 9:00 - 20:00hs</p>
+                <p>Sábados: 9:00 - 13:00hs</p>
+                <p>Domingos: Cerrado</p>
+                <p style="margin-top: 1rem; color: var(--accent);">Urgencias: Consultar disponibilidad</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Consultorios</h3>
+                <p>Centro Odontológico San Luis<br>Av. Illia 470, San Luis Capital</p>
+                <p style="margin-top: 1rem;">Clínica Dental del Parque<br>Av. Lafinur 1250, San Luis Capital</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Dra. Carolina Mendoza - Odontología. Todos los derechos reservados. | Mat. 12345</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked FAQ if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Form Submit
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            // Crear mensaje de WhatsApp
+            const whatsappMessage = `Hola Dra. Mendoza! Mi nombre es ${nombre}. ${mensaje}`;
+            const whatsappUrl = `https://wa.me/5492661234567?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            // Abrir WhatsApp
+            window.open(whatsappUrl, '_blank');
+            
+            // Reset form
+            event.target.reset();
+            
+            alert('¡Gracias por tu mensaje! Te redirigiremos a WhatsApp para completar tu consulta.');
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.treatment-card, .gallery-item, .clinic-card, .faq-item, .office-image').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
